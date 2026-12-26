@@ -1,49 +1,81 @@
-# Automated High-Current Short-Circuit Test System for MCBs — SIH 2026
+# Automated High-Current Short-Circuit Test System for MCBs
 
-**Team:** Wried Wonders  
-**Problem Statement ID:** 26029  
-**Project:** Automated High-Current Short-Circuit Test System for IEC 60898-1:2015 MCB Compliance  
-**Blueprint name:** Automated MCB Short-Circuit Test Automation Platform
+**Smart India Hackathon 2026 · Team Wried Wonders · Team ID 161530 · Problem Statement 26029**
 
-## Project Overview
-This project aims to automate the short-circuit testing workflow for miniature circuit breakers (MCBs), including controlled test setup, measurement, waveform capture, safety monitoring, and report generation.
+**Project title:** Automated High-Current Short-Circuit Test System for IEC 60898-1:2015 MCB Compliance  
+**Platform name:** Automated MCB Short-Circuit Test Automation Platform  
+**Reference standard:** IEC 60898-1:2015
 
-The system architecture separates the user interface and logging from the embedded control and safety functions. Raspberry Pi 3B+ is intended for HMI, SQLite logging, and report generation; STM32 NUCLEO-F446RE handles real-time embedded control and measurement interfacing.
+A student engineering project to develop an automated, instrumented workflow for miniature circuit-breaker (MCB) short-circuit testing. This repository is the revision-controlled home for requirements, architecture, hardware design, embedded firmware, host software, engineering data, verification evidence and SIH deliverables.
 
-## Prototype Scope and Important Disclaimer
-The current student prototype is a bounded demonstrator. **It is not claimed to generate 10 kA, to be IEC 60898-1 certified, or to be a certified laboratory test instrument.** Any high-current or mains-related testing must use properly engineered isolation, enclosure, interlocks, protection, and supervised test procedures. Do not operate hazardous power circuits based only on this repository's documentation.
+## Engineering status and claims boundary
 
-## Target MCB Coverage
-- Rated current range planned for the project: 0.5–63 A
-- Pole configurations considered: SP, SPN, DP, TP, FP
-- Reference standard: IEC 60898-1:2015
-- High-current test conditions are a design target, not a verified prototype capability.
+**The current student prototype is not claimed to generate 10 kA, to be IEC 60898-1 certified, or to be a certified/accredited test instrument.** A 10 kA condition is a project target/reference, not a verified capability. Any conformity claim requires the applicable standard assessment and documented validation by competent/authorized personnel.
 
-## System Components
-- Raspberry Pi 3B+: HMI, data logging, SQLite database, and report generation
-- STM32 NUCLEO-F446RE: embedded control and real-time acquisition/control tasks
-- Measurement, power, and protection subsystems: document their exact design and verified ratings in the relevant hardware folders
+High-energy electrical testing can cause fatal shock, arc flash, fire and equipment rupture. Do not construct, energize, modify or operate a high-current circuit from this repository alone. Hazardous testing requires competent engineering review, an appropriate facility, engineered containment, rated protection, isolation, interlocks and an approved test procedure.
 
-## Repository Structure
-| Folder | Contents |
+## Project identity and targets
+
+| Field | Value |
 |---|---|
-| `docs/` | Project overview, requirements, architecture, design decisions, standard references |
-| `hardware/` | Circuit diagrams, wiring, power stage, protection, enclosure, PCB and CAD files |
-| `firmware/` | STM32 firmware, drivers, control logic, acquisition and communication |
-| `software/` | Raspberry Pi HMI, database, report generation, host-side utilities |
-| `testing/` | Test plans, calibration notes, verification results, test logs |
-| `bom/` | Bill of materials, component specifications, sourcing and cost |
-| `media/` | Photos, prototype videos, diagrams and presentation assets |
-| `reports/` | Project reports, SIH submission documents and generated sample reports |
+| Competition | Smart India Hackathon 2026 |
+| Team | Wried Wonders |
+| Team ID | 161530 |
+| Problem Statement ID | 26029 |
+| Reference standard | IEC 60898-1:2015 |
+| Target MCB current range | 0.5–63 A — target, coverage unverified |
+| Pole configurations considered | SP, SPN, DP, TP, FP — target, coverage unverified |
+| Default branch | `main` |
 
-## Getting Started
-1. Review the project scope and safety notes in `docs/`.
-2. Check hardware and firmware prerequisites before building or running anything.
-3. Keep credentials, API keys, passwords, private certificates, and local environment files out of Git.
-4. Document test conditions and results; clearly distinguish measured results from intended specifications.
+## System architecture baseline
 
-## Project Status
-Student engineering prototype / SIH 2026 project. Add verified implementation details, build instructions, test evidence, and team contributions as files are committed.
+The intended architecture separates embedded control from supervisory HMI, data management and reporting.
 
-## Team
-Wried Wonders
+| Subsystem | Intended role | Evidence status |
+|---|---|---|
+| STM32 NUCLEO-F446RE | Embedded control and time-critical acquisition/interface tasks | Platform identified; implementation evidence pending |
+| Raspberry Pi 3B+ | HMI, SQLite records and report generation | Platform identified; software evidence pending |
+| Power and isolation | Supply rails and subsystem isolation | Components identified; final topology/ratings require controlled records |
+| Measurement chain | Signal conditioning and acquisition | Circuit, calibration and uncertainty evidence pending |
+| Independent protection | Physical protective functions and safe-state behavior | Detailed design and validation evidence pending |
+| Reporting | Traceable test session and result records | Requirements defined; implementation evidence pending |
+
+Known prototype inventory references include an 18 V / 5 A isolation transformer, 12 V and 24 V power supplies, and a 32 GB endurance microSD card. These are inventory notes, not a released BOM or proof of system ratings. Exact manufacturer, MPN, ratings and installed function must be recorded.
+
+## Repository map
+
+| Path | Responsibility |
+|---|---|
+| `docs/` | Charter, requirements, architecture, safety, standards and design decisions |
+| `hardware/` | Schematics, PCB, wiring, mechanical design and as-built records |
+| `firmware/` | STM32 application, drivers, protocol and tests |
+| `software/` | Raspberry Pi application, HMI, database and reports |
+| `engineering-data/` | BOM, datasheets, calculations and calibration |
+| `verification/` | Traceability, plans, test results and deviations |
+| `project-management/` | Milestones, ownership, risks and decisions |
+| `media/` | Approved photographs, diagrams and SIH presentation assets |
+| `.github/` | Contribution templates |
+
+## Recommended reading order
+
+1. [Project Charter](docs/PROJECT-CHARTER.md)
+2. [System Architecture](docs/SYSTEM-ARCHITECTURE.md)
+3. [Safety and Compliance Boundary](docs/SAFETY-AND-COMPLIANCE.md)
+4. [Verification Strategy](docs/VERIFICATION-STRATEGY.md)
+5. [Contributing Guide](CONTRIBUTING.md)
+
+## Current repository status
+
+This commit establishes a professional documentation and folder baseline. **Actual firmware source, host application, CAD/schematic files, PCB design, complete BOM and test evidence have not yet been added.** A folder or template in this repository must not be interpreted as proof that a subsystem has been implemented or tested.
+
+## Configuration and quality rules
+
+- Separate design targets, measured results and verified capabilities.
+- Use SI units, stable identifiers and revision-controlled drawings.
+- Record exact component MPNs, manufacturer datasheets and verified ratings.
+- Keep raw test evidence; do not overwrite failed or inconclusive runs.
+- Never commit credentials, tokens, private keys, Wi-Fi passwords or personal data.
+- Link requirements to design artifacts, verification procedures and results.
+- Use issues and pull requests for changes affecting requirements, safety, interfaces or claimed performance.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).

@@ -1,0 +1,71 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+ENV/
+.coverage
+htmlcov/
+dist/
+*.egg-info/
+
+# C/C++ / STM32 build output
+Debug/
+Release/
+build/
+build-*/
+out/
+*.o
+*.obj
+*.elf
+*.hex
+*.bin
+*.map
+*.list
+*.d
+*.su
+*.gcda
+*.gcno
+.settings/
+
+# PlatformIO
+.pio/
+.platformio/
+
+# Logs and generated output
+*.log
+*.tmp
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+generated/
+artifacts/
+reports/generated/
+
+# Local/private test data
+local-data/
+private-data/
