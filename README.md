@@ -34,7 +34,7 @@ The intended architecture separates embedded control from supervisory HMI, data 
 | Subsystem | Intended role | Evidence status |
 |---|---|---|
 | STM32 NUCLEO-F446RE | Embedded control and time-critical acquisition/interface tasks | Platform identified; implementation evidence pending |
-| Raspberry Pi 3B+ | HMI, SQLite records and report generation | Platform identified; software evidence pending |
+| Raspberry Pi 3B+ | HMI, SQLite records and report generation | Platform identified; implementation evidence pending |
 | Power and isolation | Supply rails and subsystem isolation | Components identified; final topology/ratings require controlled records |
 | Measurement chain | Signal conditioning and acquisition | Circuit, calibration and uncertainty evidence pending |
 | Independent protection | Physical protective functions and safe-state behavior | Detailed design and validation evidence pending |
@@ -42,11 +42,19 @@ The intended architecture separates embedded control from supervisory HMI, data 
 
 Known prototype inventory references include an 18 V / 5 A isolation transformer, 12 V and 24 V power supplies, and a 32 GB endurance microSD card. These are inventory notes, not a released BOM or proof of system ratings. Exact manufacturer, MPN, ratings and installed function must be recorded.
 
+## Operator Console
+
+- [Google AI Studio app](https://ai.studio/apps/c731359a-b96d-42d8-95e7-16b2f1f88859)
+- [Dashboard walkthrough review](media/demo/DASHBOARD-WALKTHROUGH-REVIEW.md)
+- [Source and security review](docs/OPERATOR-CONSOLE-SOURCE-REVIEW.md)
+
+The supplied dashboard export is a low-energy simulation/demo HMI. Its recording explicitly identifies an 18 V AC simulation mode and states that it is not for an IEC compliance verdict. The source code has been inspected, and a GitHub-ready handoff archive has been prepared; the app source is not yet committed in this repository. The review documents authentication, session, cryptographic/audit and hardware-integration gaps that must be addressed before network or physical deployment.
+
 ## Repository map
 
 | Path | Responsibility |
 |---|---|
-| `docs/` | Charter, requirements, architecture, safety, standards and design decisions |
+| `docs/` | Charter, architecture, safety, verification and source reviews |
 | `hardware/` | Schematics, PCB, wiring, mechanical design and as-built records |
 | `firmware/` | STM32 application, drivers, protocol and tests |
 | `software/` | Raspberry Pi application, HMI, database and reports |
@@ -66,7 +74,7 @@ Known prototype inventory references include an 18 V / 5 A isolation transformer
 
 ## Current repository status
 
-This commit establishes a professional documentation and folder baseline. **Actual firmware source, host application, CAD/schematic files, PCB design, complete BOM and test evidence have not yet been added.** A folder or template in this repository must not be interpreted as proof that a subsystem has been implemented or tested.
+The documentation and folder baseline is committed. The dashboard source export has been reviewed and a clean handoff package prepared, but the full application source, physical firmware, CAD/schematic files, PCB design, complete BOM and test evidence still need to be imported or supplied. A folder or template must not be interpreted as proof that a subsystem has been implemented or tested.
 
 ## Configuration and quality rules
 
