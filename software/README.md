@@ -2,7 +2,12 @@
 
 This area contains the project's HMI, host application, database, communications and reporting software.
 
-**Project platform baseline:** Raspberry Pi 3B+ has been identified in the SIH project context, with STM32 NUCLEO-F446RE as the embedded controller platform. Confirm the exact as-built revisions before interface freeze.
+## Selected platform baseline
+
+- **Host / HMI:** Raspberry Pi 3B+
+- **Embedded controller:** STM32 NUCLEO-F446RE
+
+These are the selected hardware platforms for this project. References to Raspberry Pi 4B or STM32G474RE in the dashboard export are source-document inconsistencies and must be corrected in the application documentation/configuration before release. Do not change the selected hardware baseline to match stale export text.
 
 ## Operator Console source
 
@@ -13,10 +18,10 @@ This area contains the project's HMI, host application, database, communications
 
 The uploaded source bundle has been inspected and a GitHub-ready handoff package prepared. The application source files themselves are **not yet committed in this repository**. The export represents a React/TypeScript + Express low-energy simulation/demo console.
 
-Read [Operator Console Source Review](../docs/OPERATOR-CONSOLE-SOURCE-REVIEW.md) before deployment or hardware integration. In particular, the supplied application has unresolved authentication/session, audit/signature and demo-versus-hardware boundary issues. It must not be exposed as a production controller or used to claim an IEC test verdict.
+Read [Operator Console Source Review](../docs/OPERATOR-CONSOLE-SOURCE-REVIEW.md) before deployment or hardware integration. The supplied application has unresolved authentication/session, audit/signature and demo-versus-hardware boundary issues. It must not be exposed as a production controller or used to claim an IEC test verdict.
 
-The app's exported README/REPORT disagree with the parent project's Pi/STM32 identity; resolve this configuration mismatch against the physical as-built hardware.
+## Data and integration requirements
 
-## Data and software engineering requirements
+Define a reviewed interface-control document between the Pi 3B+ and STM32 NUCLEO-F446RE. Specify transport, electrical levels, connector pinout, message framing, units, sample timestamps, sequence counters, timeouts, stale-data behavior, error codes, reset/reconnect behavior and safe-state behavior. Do not infer a physical serial/USB link from simulated UI status.
 
-Each record should identify configuration, DUT/MCB, procedure revision, instrument/calibration references, firmware/software revisions, session/operator, timestamps and measurement-validity flags. Preserve original raw evidence; reports should be reproducible from stored records.
+Each record should identify configuration, DUT/MCB, procedure revision, instrument/calibration references, firmware/software revisions, operator/session, timestamps and measurement-validity flags. Preserve original raw evidence; reports should be reproducible from stored records.
