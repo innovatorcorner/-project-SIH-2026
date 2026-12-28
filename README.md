@@ -3,24 +3,23 @@
 **Smart India Hackathon 2026 · Team Wried Wonders · Team ID 161530 · Problem Statement 26029**
 
 **Project title:** Automated High-Current Short-Circuit Test System for IEC 60898-1:2015 MCB Compliance  
-**Platform name:** Automated MCB Short-Circuit Test Automation Platform  
+**Platform:** Automated MCB Short-Circuit Test Automation Platform  
 **Reference standard:** IEC 60898-1:2015
 
-A student engineering project to develop an automated, instrumented workflow for miniature circuit-breaker (MCB) short-circuit testing. This repository is the revision-controlled home for requirements, architecture, hardware design, embedded firmware, host software, engineering data, verification evidence and SIH deliverables.
+A student engineering project for an automated, instrumented MCB short-circuit testing workflow. This repository is the revision-controlled home for project requirements, architecture, hardware, embedded firmware, host software, engineering data, verification evidence and SIH deliverables.
 
-## Confirmed system hardware baseline
+## Confirmed hardware baseline
 
 | Subsystem | Selected hardware | Responsibility |
 |---|---|---|
 | Host / HMI | **Raspberry Pi 3B+** | Operator interface, SQLite records, session workflow and reports |
 | Embedded controller | **STM32 NUCLEO-F446RE** | Embedded control and time-critical measurement/interface tasks |
-| PCB-01 | Supplied KiCad v8.0-CERTIFIED-2L design | Measurement conditioning, isolation and NUCLEO interface; see intake review |
 
-These are the selected platforms for this project. References to Raspberry Pi 4B or STM32G474RE inside the dashboard export are source-document inconsistencies and must not override this hardware baseline.
+These selections are authoritative. Stale references to Raspberry Pi 4B or STM32G474RE in older dashboard-export material must not override them.
 
-## Engineering status and claims boundary
+## Engineering claims and safety boundary
 
-**The current student prototype is not claimed to generate 10 kA, to be IEC 60898-1 certified, or to be a certified/accredited test instrument.** A 10 kA condition is a project target/reference, not a verified capability. Any conformity claim requires the applicable standard assessment and documented validation by competent/authorized personnel.
+**The current Phase-A student prototype is not claimed to generate 10 kA, to be IEC 60898-1 certified, or to be a certified/accredited test instrument.** A 10 kA condition is a project target/reference, not a verified capability. Conformity claims require applicable-standard assessment and documented validation by competent/authorized personnel.
 
 High-energy electrical testing can cause fatal shock, arc flash, fire and equipment rupture. Do not construct, energize, modify or operate a high-current circuit from this repository alone. Hazardous testing requires competent engineering review, an appropriate facility, engineered containment, rated protection, isolation, interlocks and an approved test procedure.
 
@@ -33,28 +32,36 @@ High-energy electrical testing can cause fatal shock, arc flash, fire and equipm
 | Team ID | 161530 |
 | Problem Statement ID | 26029 |
 | Reference standard | IEC 60898-1:2015 |
-| Target MCB current range | 0.5–63 A — target, coverage unverified |
-| Pole configurations considered | SP, SPN, DP, TP, FP — target, coverage unverified |
+| Target MCB current range | 0.5–63 A — target; coverage unverified |
+| Pole configurations considered | SP, SPN, DP, TP, FP — target; coverage unverified |
 
 ## Operator Console
 
 - [Google AI Studio app](https://ai.studio/apps/c731359a-b96d-42d8-95e7-16b2f1f88859)
 - [Dashboard walkthrough review](media/demo/DASHBOARD-WALKTHROUGH-REVIEW.md)
 - [Source code and security review](docs/OPERATOR-CONSOLE-SOURCE-REVIEW.md)
+- [Software area and import status](software/README.md)
 
-The supplied dashboard export is a low-energy simulation/demo HMI. Its recording explicitly identifies an 18 V AC simulation mode and states that it is not for an IEC compliance verdict. Authentication, session, cryptographic/audit and hardware-integration gaps are documented in the source review.
+The exported dashboard is a low-energy simulation/demo HMI. Its recording identifies an 18 V AC simulation mode and says it is not for an IEC compliance verdict. Authentication/session, cryptographic/audit and hardware-integration gaps are documented in the source review.
 
-## PCB-01
+## Hardware design
 
-- [PCB-01 v8.0 native board intake review](hardware/pcb/PCB-01/INTAKE-REVIEW.md)
+- [Hardware area](hardware/README.md)
+- [PCB register and intake review](hardware/pcb/README.md)
+- [PCB-01 v8 intake review](hardware/pcb/PCB-01/INTAKE-REVIEW.md)
+- [Engineering BOM area](engineering-data/bom/README.md)
 
-The native KiCad PCB file has been received and its metadata, footprint inventory and board geometry parsed. The actual board file, matching schematic, project rules and fabrication outputs must be committed as a coherent, revision-paired design package. The title string “CERTIFIED” is not a certification or DRC pass.
+A PCB-01 native board file was previously inspected, but its actual binary design file and matching schematic/project package are **not currently committed**. The supplied filename contains “CERTIFIED”; this is not evidence of certification, DRC/ERC pass or safety validation.
+
+## Project asset register
+
+See [PROJECT-ASSET-REGISTER.md](docs/PROJECT-ASSET-REGISTER.md) for the current inventory of discoverable source material, what is actually committed, and the remaining intake checklist. Files in the ChatGPT Library are not automatically GitHub repository files.
 
 ## Repository map
 
 | Path | Responsibility |
 |---|---|
-| `docs/` | Charter, architecture, safety, verification and source reviews |
+| `docs/` | Charter, architecture, safety, verification, source reviews and asset register |
 | `hardware/` | Schematics, PCB, wiring, mechanical design and as-built records |
 | `firmware/` | STM32 application, drivers, protocol and tests |
 | `software/` | Raspberry Pi application, HMI, database and reports |
@@ -66,6 +73,6 @@ The native KiCad PCB file has been received and its metadata, footprint inventor
 
 ## Current repository status
 
-The documentation and folder baseline is committed. The dashboard source has been reviewed and packaged for import, but the full application source is not yet committed. PCB-01 native board file has been received and inspected, but its source file is not yet committed. The matching native schematic, complete KiCad project/rules files, firmware, full BOM and test evidence remain to be imported or supplied.
+The documentation/folder baseline and project asset register are committed. The dashboard source ZIP, PCB-01 native board file, matching KiCad schematic/project, firmware source, complete revision-paired BOM, media recordings and physical verification evidence are **not yet present in the repository tree**. The two PCB-01 BOM workbooks have been identified in the Library, but remain pre-schematic/provisional source documents and are not yet committed.
 
-A folder or template must not be interpreted as proof that a subsystem has been implemented, verified, safe or compliant.
+A folder or template is not proof that a subsystem has been implemented, verified, safe or compliant.
