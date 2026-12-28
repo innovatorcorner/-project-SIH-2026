@@ -76,3 +76,8 @@ See [PROJECT-ASSET-REGISTER.md](docs/PROJECT-ASSET-REGISTER.md) for the current 
 The documentation/folder baseline and project asset register are committed. The dashboard source ZIP, PCB-01 native board file, matching KiCad schematic/project, firmware source, complete revision-paired BOM, media recordings and physical verification evidence are **not yet present in the repository tree**. The two PCB-01 BOM workbooks have been identified in the Library, but remain pre-schematic/provisional source documents and are not yet committed.
 
 A folder or template is not proof that a subsystem has been implemented, verified, safe or compliant.
+
+
+## Imported project source materials
+
+See the [Imported Source Material Index](docs/IMPORTED-SOURCE-MATERIAL-INDEX.md) for engineering records, PCB analysis, BOM text extracts, HMI specifications, SIH slide text extracts and video-production documents imported from the materials available to this workspace. Original binary assets (ZIP, KiCad, XLSX, PPTX, PDF, PNG and video files) are listed separately where they still require binary upload; text extracts are not represented as original binaries.
