@@ -1,0 +1,67 @@
+index,PCB 1 — POWER & SWITCHING BOARD,Unnamed: 1,Unnamed: 2,Unnamed: 3,Unnamed: 4,Unnamed: 5,Unnamed: 6,Unnamed: 7,Unnamed: 8,Unnamed: 9,Unnamed: 10
+0,Archive PCB1 folder · Physical board name: PCB-2P v4.0-LEAN-CERTIFIED · 63 on-board BOM lines; five OFF-BRD items are separate.,,,,,,,,,,
+1,,,,,,,,,,,
+2,Designator,Component Name,Exact Value,Package/Footprint,Quantity,Qty_DNP,MPN,Manufacturer,Unit_INR_Est,Total_INR_Est,Notes
+3,J_CTRL,8-Pin Iso Ctrl Header,B8B-XH-A,JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical,1,0,B8B-XH-A,JST,88,88,Isolated I2C/ZC/OC/K0 -> Nucleo-F446RE
+4,"R_I2C1, R_I2C2, R_I2C3, R_I2C4",SMD Resistor 4.70 kΩ ±1%,4.70 kΩ ±1% 0.1 W,R_0603_1608Metric,4,0,RC0603FR-074K7L,Yageo,2,8,4x fitted — U8 Side-1 SCL
+5,"C_U8N, C_U16N, C_U3, C_U9, C_U10, C_U8F, C_U16F, C_U5, C_U6, C_U7, C_U17, C_U18, C_NT1, C_NT2, C_NT3, C_U19",MLCC Bypass 100 nF X7R,100 nF 50 V ±10%,C_0603_1608Metric,16,0,GRM188R71H104KA93D,Murata,5,80,16x fitted — ISO1540 NUC bypass
+6,"C_U16N1, C_IN5, C_U2IN, C_O3V3",MLCC Cap 1.0 µF X7R,1.0 µF 16 V ±10%,C_0603_1608Metric,4,0,GRM188R71C105KA12D,Murata,12,48,4x fitted — NUC_ISO bulk
+7,U8,Bi-Dir I2C Isolator,ISO1540DR,SOIC-8_3.9x4.9mm_P1.27mm,1,0,ISO1540DR,Texas Instruments,240,240,"2.5kVrms I2C barrier (NUC left, FIELD right)"
+8,U16,4-Ch Dig Isolator (3/1),ISO7741FDWR,SOIC-16W_7.5x10.3mm_P1.27mm,1,0,ISO7741FDWR,Texas Instruments,290,290,"5kVrms, rot=180° (FIELD right, NUC left)"
+9,J1,16-Pin Header -> PCB-1,B16B-XH-A,JST_XH_B16B-XH-A_1x16_P2.50mm_Vertical,1,0,B16B-XH-A,JST,65,65,1:1 straight to PCB-1 v8.0-CERTIFIED J1
+10,"D3, D13, D4, D14, D12",Dual Schottky Clamp,30 V / 200 mA SOT-23,SOT-23,5,0,BAT54S,Nexperia,8,40,5x fitted — Clamp SIG_I_P
+11,"R_D1, R_D2, R_D3, R_D4, R_D5, R_D6, R_D7, R_D8, R_SW1",SMD Resistor 100 Ω ±1%,100 Ω ±1% 0.1 W,R_0603_1608Metric,9,0,RC0603FR-07100RL,Yageo,2,18,9x fitted — FIX H5: J1.7..14 damper
+12,"F1, F2",SMD Fast Fuse 24V (2410),1A_24V,Fuse_2410_Littelfuse_0451,2,0,0451001.MRL,Littelfuse,28,56,2x fitted — FIX C12: Exact Nano2 2410 FP!
+13,D1,TVS 28V (24V Surge),SMBJ28A,D_SMB,1,0,SMBJ28A,Littelfuse,22,22,VC=45.4V << Q1 -60V!
+14,D2,TVS 15V (12V Surge),SMBJ15A,D_SMB,1,0,SMBJ15A,Littelfuse,22,22,VC=24.4V << Q2 -60V!
+15,"Q1, Q2",Rev-Pol P-MOS -60V (24V),DMP6050SSS,SOIC-8_3.9x4.9mm_P1.27mm,2,0,DMP6050SSS-13,Diodes Inc.,35,70,2x fitted — FIX C6: -60V/-5A survives SMBJ28A 45.4V!
+16,"D10, D11",Gate Zener 10V (Q1),BZX84C10,SOT-23,2,0,BZX84C10-7-F,Diodes Inc.,8,16,2x fitted — FIX C6: Clamps Vgs=-10V!
+17,"R_G1, R_G2, R_Q8, R_SP",SMD Resistor 100 kΩ ±1%,100 kΩ ±1% 0.1 W,R_0603_1608Metric,4,0,RC0603FR-07100KL,Yageo,2,8,4x fitted — includes R_SP (v4.0 ngspice fail-safe swap!)
+18,C_24B,Alu Electrolytic 470 µF,470 µF 50 V Low-ESR,CP_Radial_D10.0mm_P5.00mm,1,0,EEU-FC1H471,Panasonic,42,42,FIX H10: Zero droop for RT424 40ms pulse!
+19,C_12B,Alu Electrolytic 47 µF,47 µF 50 V Low-ESR,CP_Radial_D6.3mm_P2.50mm,1,0,EEU-FC1H470,Panasonic,20,20,12V rail bulk
+20,U1,5V Linear Reg (TO-220),LM7805CT,TO-220-3_Vertical,1,0,LM7805CT,onsemi / TI,45,45,FIX H11: Tj=68C w/ active BZ1
+21,"C_5B, C_3B, C_POR, C_PRES, C_LDWT",MLCC Bulk 10 µF X7R,10 µF 25 V ±10%,C_0805_2012Metric,5,0,GRM21BR71E106KA73L,Murata,22,110,5x fitted — 5V rail bulk
+22,U2,3.3V 600mA LDO,AP2112K-3.3,SOT-23-5,1,0,AP2112K-3.3TRG1,Diodes Inc.,22,22,Logic rail
+23,U3,3.3V Supervisor + POR,TPS3823-33,SOT-23-5,1,0,TPS3823-33DBVR,Texas Instruments,65,65,v4.0 LEAN: WDI open (disables WDT per TI SLVS165); Q8 buffered
+24,"Q8, Q4, Q5, Q6, Q7",NPN Driver Transistor,45 V / 500 mA SOT-23,SOT-23,5,0,"BC817-40,215",Nexperia,5,25,5x fitted — FIX H6: Protects TPS3823.1
+25,"R_L1, R_L3, R_L4, R_L6",SMD Resistor 330 Ω ±1%,330 Ω ±1% 0.1 W,R_0603_1608Metric,4,0,RC0603FR-07330RL,Yageo,2,8,4x fitted — FIX H7/C9/C10 safe LED drive
+26,"DS1, DS2",Status LED (GRN),GRN,LED_0603_1608Metric,2,0,LTST-C191KGKT,Lite-On,5,10,"2x fitted — 1=K, 2=A"
+27,"R_L2, R_L5",SMD Resistor 2.20 kΩ ±1%,2.20 kΩ ±1% 0.1 W,R_0603_1608Metric,2,0,RC0603FR-072K2L,Yageo,2,4,2x fitted — FIX H7/C9/C10 safe LED drive
+28,"DS3, DS4",Status LED (AMB),AMB,LED_0603_1608Metric,2,0,LTST-C191KSKT,Lite-On,5,10,"2x fitted — 1=K, 2=A"
+29,"DS5, DS6",Status LED (RED),RED,LED_0603_1608Metric,2,0,LTST-C191KRKT,Lite-On,5,10,"2x fitted — 1=K, 2=A"
+30,BZ1,5V ACTIVE DC Buzzer,CMI-1295IC-0585T,Buzzer_12x9.5RM7.6,1,0,CMI-1295IC-0585T,Same Sky / CUI,45,45,FIX C8: TRUE active 5V DC <=30mA (was passive!)
+31,"D9, D5, D6, D7, D8",Flyback Diode 1N4007,1000 V / 1 A SMA,D_SMA,5,0,M7 (1N4007),onsemi / Generic,5,25,5x fitted — 1000V/1A inductive flyback
+32,"U9, U10",16-Bit I2C Exp (0x20 Coils),MCP23017_20,SOIC-28W_7.5x17.9mm_P1.27mm,2,0,MCP23017-E/SO,Microchip,165,330,"2x fitted — v4.0 LEAN: GPA0..3=SET, GPA4..7=RST (GPB0..7 unused NC)"
+33,"R_CA, R_CB, R_FB0, R_FB1, R_FB2, R_FB3, R_FS_PD, R_NFPU, R_NT1, R_NT2, R_NT3, R_POR, R_PU2, R_PU3, R_PU4, R_PU5, R_PU7, R_PU8, R_PU9",SMD Resistor 10.0 kΩ ±1%,10.0 kΩ ±1% 0.1 W,R_0603_1608Metric,19,0,RC0603FR-0710KL,Yageo,2,38,19x fitted — includes R_FS_PD (v4.0 ngspice fail-safe swap!)
+34,U11,8-Ch Coil Sink (SET+RST),ULN2803_8CH,DIP-18_W7.62mm,1,0,ULN2803APG,Toshiba,38,38,v4.0 LEAN: MERGED U12 into Ch5-8 (8/8 coils active! 61mW)
+35,"R_SH1, R_SH2, R_TB5",SMD Resistor 100 Ω ±1%,100 Ω ±1% 0.125 W,R_0805_2012Metric,3,0,RC0805FR-07100RL,Yageo,4,12,3x fitted — 20mOhm -> PCB-1 U19
+36,R_V1,Precision Res 10.0 kΩ,10.0 kΩ ±0.1% 0.25 W,R_1206_3216Metric,1,0,ERA8AEB103V,Panasonic,18,18,76mW @ 27.6V OC
+37,R_V2,Precision Res 499 Ω,499 Ω ±0.1% 25 ppm,R_0603_1608Metric,1,0,ERA3AEB4990V,Panasonic,14,14,Swap 330R ONLY for 24V tap
+38,R_VN,SMD Jumper Resistor 0 Ω,0 Ω ±5%,R_0603_1608Metric,1,0,RC0603JR-070RL,Yageo,2,2,FIX M7: Included in BOM!
+39,"R_VB1, R_OC4, R_OC5, R_OC1, R_OC2, R_NR1, R_NH1",Precision Res 10.0 kΩ,10.0 kΩ ±0.1% 25 ppm,R_0603_1608Metric,7,0,ERA3AEB1002V,Panasonic,14,98,7x fitted — Sets 1.243V ref
+40,R_VB2,Precision Res 6.04 kΩ,6.04 kΩ ±0.1% 25 ppm,R_0603_1608Metric,1,0,ERA3AEB6041V,Panasonic,15,15,Exact E96
+41,R_BURD,PERMANENT CT Burden 100Ω,100 Ω ±0.1% 0.25 W,R_0805_2012Metric,1,0,CPF0805B100RE1,TE Connectivity,25,25,Across TB5.1-2! NEVER open CT!
+42,U5,Dual RRIO Op-Amp (Refs),MCP6002,SOIC-8_3.9x4.9mm_P1.27mm,1,0,MCP6002-I/SN,Microchip,55,55,U5A=1.65V CT; U5B=1.243V V_bias
+43,R_OC3,Precision Res 17.8 kΩ,17.8 kΩ ±0.1% 25 ppm,R_0603_1608Metric,1,0,ERA3AEB1782V,Panasonic,15,15,Exact E96
+44,"R_OC6, R_QB0, R_QB1, R_QB2, R_QB3, R_QB4",SMD Resistor 1.00 kΩ ±1%,1.00 kΩ ±1% 0.1 W,R_0603_1608Metric,6,0,RC0603FR-071KL,Yageo,2,12,6x fitted — Pairs w/ C_OC1=47nF
+45,C_OC1,MLCC Filter 47 nF X7R,47 nF 50 V ±10%,C_0603_1608Metric,1,0,GRM188R71H473KA61D,Murata,6,6,FIX M5: fc=3.39kHz!
+46,U6,Dual OC Comparator (5V!),LM2903DR,SOIC-8_3.9x4.9mm_P1.27mm,1,0,LM2903DR,Texas Instruments,28,28,FIX C7: Powered from 5V (VICR 0..3.5V!)
+47,U7,Dual D-FF OC Latch,SN74HC74DR,SOIC-14_3.9x8.7mm_P1.27mm,1,0,SN74HC74DR,Texas Instruments,26,26,FIX H7: Manual SW1 reset ONLY!
+48,SW1,Manual OC Reset Switch,OC_RESET,SW_SPST_PTS645Sx43SMTR92,1,0,PTS645SM43SMTR92,C&K,15,15,4-lead SMD tactile switch
+49,"D15, D16, D17",Schottky Safety AND Diode,20 V / 0.5 A SOD-123,D_SOD-123,3,0,MBR0520LT1G,onsemi,8,24,3x fitted — v3.1 FIX: 20V/0.5A Schottky SOD-123 (VF~0.15V; kills FAULT_SYNC hold!)
+50,J_NTC,6-Pin NTC Probe Header,B6B-XH-A,JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,1,0,B6B-XH-A,JST,28,28,3x 10k B=3988K wired NTCs
+51,"U17, U18",Quad Comp (NTC >=70C/Short),LM339DR_LO,SOIC-14_3.9x8.7mm_P1.27mm,2,0,LM339DR,Texas Instruments,22,44,2x fitted — FIX C1: EXACT TI SLCS006 + 5V VICR!
+52,R_NR2,SMD Resistor 1.74 kΩ ±1%,1.74 kΩ ±1% 0.1 W,R_0603_1608Metric,1,0,RC0603FR-071K74L,Yageo,2,2,0.489V exact
+53,R_NH2,Precision Res 63.4 kΩ,63.4 kΩ ±0.1% 25 ppm,R_0603_1608Metric,1,0,ERA3AEB6342V,Panasonic,14,14,FIX C11: 2.851V exact
+54,"U13, U14, U15",Bi-Dir AC Optocoupler,H11AA1_ZC,DIP-6_W7.62mm,3,0,H11AA1,Vishay / onsemi,32,96,3x fitted — 5.3kVrms optical barrier
+55,"R_H1, R_H2, R_H3, R_H4, R_H5, R_H6",Opto Series Res 1.00 kΩ,1.00 kΩ ±1% 0.25 W,R_1206_3216Metric,6,0,RC1206FR-071KL,Yageo,5,30,6x fitted — 0.25W (12V/24V safe)
+56,U19,Hex Schmitt Inverter (Buffer),SN74HC14DR,SOIC-14_3.9x8.7mm_P1.27mm,1,0,SN74HC14DR,Texas Instruments,18,18,FIX C9/C10/H8: Clean CMOS!
+57,"K1A, K1B",Series AC Cutoff A (DPDT),G2RL-2-24V,Relay_DPDT_Omron_G2RL-2,2,0,G2RL-2-DC24,Omron,165,330,2x fitted — FIX H9: NO(24)=1 when closed/fail-safe
+58,"K4_EN, K0_MCU",Anti-Hot-Switch Enable (NO),G2RL-1E-24V,Relay_SPDT_Omron_G2RL-1-E,2,0,G2RL-1-E-DC24,Omron,165,330,2x fitted — Energize-to-enable ULN2803 COM
+59,K_CONT,Continuity Probe SW (NO!),G5V-2-24V,Relay_DPDT_Omron_G5V-2,1,0,G5V-2-DC24,Omron,85,85,FIX C2: WIRED TO NO (8/9)!! Safe!
+60,R_CTEST,SMD Resistor 4.70 kΩ ±1%,4.70 kΩ ±1% 0.125 W,R_0805_2012Metric,1,0,RC0805FR-074K7L,Yageo,4,4,5V/4.7k = 1.06mA probe
+61,JP_CONT,Continuity Enable Jumper,CONT_EN_JP,PinHeader_1x02_P2.54mm_Vertical,1,0,PinHeader 1x02,Generic,8,8,DEFAULT OPEN! Safe probe enable
+62,Q3,N-MOSFET Safety Driver,60 V / 300 mA SOT-23,SOT-23,1,0,2N7002,Nexperia / onsemi,5,5,v3.1 FIX: 60V/300mA N-MOS SOT-23 (Vgs_th>=1.0V; I_K1=0.000mA on fault!)
+63,"K11, K12, K13, K14",2-Coil Latching Relay,DPDT 8 A / 24 VDC,Relay_DPDT_Schrack-RT2-FormC-Dual-Coil_RM5mm,4,0,RT424F24,TE / Schrack,390,1560,4x fitted — Verify A3 coil polarity! >=40ms pulse
+64,"TB9, TB10, TB11, TB12, TB1, TB2, TB3, TB4, TB5, TB6, TB7, TB8, TB17, TB18",2-Pin 5.08mm Screw Blk,16 A / 300 V,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",14,0,DG301-5.0-02P,Degson,26,364,14x fitted — 16A/300V; 1.4-2.0mm Cu (2oz rec.)
+65,"TP1, TP2, TP3, TP4, TP5, TP6, TP7, TP8, TP9, TP10, TP11, TP12, TP14",SMD Test Point Pad,Ø1.5 mm Bare Cu,TestPoint_Pad_D1.5mm,13,0,5015,Keystone,0,0,13x fitted — Bare Cu pad

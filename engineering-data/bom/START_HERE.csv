@@ -1,0 +1,14 @@
+index,SIH 2026 — COMPLETE BILL OF MATERIALS,Unnamed: 1
+0,Team Wried Wonders  |  Team ID 161530  |  Problem Statement 26029,
+1,,
+2,Purpose,Separate lists for the two custom PCBs and the rest of the system. Original source values and notes are preserved.
+3,Hardware baseline,Raspberry Pi 3B+ + STM32 NUCLEO-F446RE
+4,PCB 1 naming,Archive folder 02 / PCB1 BOM = Power & Switching board. Physical board name printed in source: PCB-2P v4.0-LEAN-CERTIFIED.
+5,PCB 2 naming,Archive folder 03 / PCB2 BOM = Controller & Isolation board. Physical board name printed in source: PCB-1 v8.0-CERTIFIED.
+6,Important naming note,"The physical silkscreen board names appear reversed relative to the archive folder prefixes. Use the full board function + physical board name, not only the PCB1/PCB2 filename."
+7,Primary BOM source,"PCB1_Certified_Parts_List_BOM.csv (68 source lines) and PCB2_Certified_Parts_List_BOM.csv (54 source lines), from the complete project ZIP."
+8,Other components,"System core items (Raspberry Pi, STM32 Nucleo and power supplies) plus five explicitly marked OFF-BRD items moved out of PCB 1's on-board sheet."
+9,Legacy source books,Rev-G provisional and Rev-H pre-schematic workbooks are retained as separate reference tabs. Do not merge their parts into the current board BOM without a revision decision.
+10,Cost columns,All currency figures are source estimates in INR. They are not current supplier quotes. Blank/zero values are retained as provided.
+11,Verification status,"The team confirms hardware tests, physical verification and simulations were completed. The associated original test reports and source records are preserved in the project package."
+12,Certification,The word CERTIFIED in source filenames/board names is not a claim of IEC product certification. No such claim is made in this workbook.

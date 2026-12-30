@@ -1,29 +1,22 @@
-# Bill of Materials and Procurement Records
+# SIH 2026 — Bill of Materials
 
-Use `BOM-TEMPLATE.csv` as the normalized repository template. Maintain one row per unique planned or fitted item and link each row to the exact schematic revision/reference designator.
+Team Wried Wonders · Team ID 161530 · PS 26029.
 
-## Existing source workbooks identified
+The nine CSV exports in this folder were extracted from the saved complete BOM register workbook. Current fitted-board lists are kept separate from historical planning BOMs.
 
-The user's Library contains two PCB-01 workbooks, not yet committed here:
+| File | Purpose |
+|---|---|
+| [PCB-01 Power & Switching](current/PCB-01_Power-and-Switching.csv) | Current PCB-1 on-board BOM |
+| [PCB-02 Controller & Isolation](current/PCB-02_Controller-and-Isolation.csv) | Current PCB-2 on-board BOM |
+| [System & Off-board](current/System-and-Offboard.csv) | Pi, STM32, supplies and off-board components |
+| [Rev-G PCB-1](historical/Historical-RevG-PCB1.csv) | Historical / provisional list |
+| [Rev-G Off-board](historical/Historical-RevG-Offboard.csv) | Historical off-board list |
+| [Rev-G Exclusions](historical/Historical-RevG-Exclusions.csv) | Historical board exclusions |
+| [Rev-H Pre-schematic](historical/Historical-RevH-PreSchematic.csv) | Historical pre-schematic list |
+| [BOM Index](BOM-Index.csv) | Sheet register and source references |
 
-1. `PCB1_PreSchematic_BOM_RevH.xlsx` — 46 planned rows; BOM-first/pre-schematic. It explicitly says its planned RefDes are suggestions for future KiCad capture, not existing schematic references.
-2. `PCB1_BOM_RevG_Provisional.xlsx` — provisional multi-sheet workbook with PCB-1, off-board safety items, PCB-2 exclusions, sources and open gates.
+The START_HERE sheet is preserved as [START_HERE.csv](START_HERE.csv). Costs and quantities remain as listed in the source workbook; cost estimates are not current supplier quotations.
 
-Keep these as separate historical/source revisions. Do not silently combine or promote either to procurement release. Resolve the documented Rev-G/Rev-H configuration differences and open gates first.
+**Board identity note:** Source folder 02 / PCB-1 BOM is the Power & Switching function and identifies its physical board as PCB-2P v4.0-LEAN. Source folder 03 / PCB-2 BOM is the Controller & Isolation function and identifies its physical board as PCB-1 v8.0. The functional labels and physical board labels are both retained to avoid confusion.
 
-## Required fields
-
-Record reference designator, subsystem, quantity, manufacturer, exact MPN, description, electrical rating, package, datasheet reference, supplier/source, unit cost, procurement status, fitted status and verification note.
-
-Separate **planned**, **purchased**, **fitted** and **verified**. Do not infer exact MPNs or electrical ratings from generic descriptions. Record substitutions and review their effect on the design.
-
-## Release states
-
-- `DRAFT` — incomplete working entry.
-- `PROVISIONAL` — candidate part/value; design dependencies remain open.
-- `APPROVED FOR DESIGN` — engineering selection approved for schematic/layout work.
-- `PROCUREMENT READY` — exact part, rating, footprint and quantity reconciled against released design.
-- `FITTED` — physically installed and traceable.
-- `VERIFIED` — supported by specified inspection/test evidence.
-
-A datasheet lookup is not proof of application suitability. A populated BOM is not proof that the hardware was fitted or tested.
+Do not merge Rev-G or Rev-H historical parts into the current PCB BOM without a documented revision decision.

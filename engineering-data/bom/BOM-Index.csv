@@ -1,0 +1,11 @@
+index,BOM SOURCE REGISTER,Unnamed: 1,Unnamed: 2,Unnamed: 3
+0,Source files and sheets included in this workbook. Current BOMs are separate from historical planning BOMs.,,,
+1,,,,
+2,Workbook sheet,Source file,Rows,How to read
+3,PCB1_POWER_SWITCH,02_Hardware_PCB1.../PCB1_Certified_Parts_List_BOM.csv,63,Current Power & Switching board on-board BOM. OFF-BRD entries are separated.
+4,PCB2_CONTROLLER,03_Hardware_PCB2.../PCB2_Certified_Parts_List_BOM.csv,54,Current Controller & Isolation board BOM.
+5,SYSTEM_AND_OFFBOARD,Master parts list + five OFF-BRD PCB1 lines,9,"Raspberry Pi, STM32 Nucleo, power supplies and external components."
+6,Legacy_RevG_PCB1,PCB1_BOM_RevG_Provisional.xlsx / PCB1 BOM,34,Historical/provisional working proposal. Do not mix into current BOM.
+7,Legacy_RevG_Offboard,PCB1_BOM_RevG_Provisional.xlsx / Offboard Safety,13,Historical external safety/field component candidates.
+8,Legacy_RevG_Exclusions,PCB1_BOM_RevG_Provisional.xlsx / PCB2-System Exclusions,13,Historical list of parts deliberately outside the Rev-G PCB1 BOM.
+9,Legacy_RevH_PreSch,PCB1_PreSchematic_BOM_RevH.xlsx / PCB1 BOM,46,"Pre-schematic planning BOM. Planned RefDes, not final PCB references."

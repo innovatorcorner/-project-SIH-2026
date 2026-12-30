@@ -1,0 +1,13 @@
+index,SYSTEM-LEVEL & OFF-BOARD COMPONENTS,Unnamed: 1,Unnamed: 2,Unnamed: 3,Unnamed: 4,Unnamed: 5,Unnamed: 6,Unnamed: 7,Unnamed: 8,Unnamed: 9,Unnamed: 10,Unnamed: 11
+0,Four system core components + five items marked OFF-BRD in the PCB 1 source BOM. These are not PCB-mounted items.,,,,,,,,,,,
+1,,,,,,,,,,,,
+2,Category,Source List,Designator,Component,Specification / Value,Package / Form,Quantity,MPN / Order Code,Manufacturer,Unit Cost (INR),Extended Cost (INR),Notes
+3,System Core,System Master Parts List,U_MCU,STM32F446RE Nucleo-64 Board,"MB1136 (180 MHz, 512KB/128KB)",Dev Board,1,NUCLEO-F446RE,STMicroelectronics,1450,1450,"Real-time trigger, Triple-ADC DMA, TIM5 1us capture"
+4,System Core,System Master Parts List,U_EDGE,Raspberry Pi 3B+ Edge Computer,1.4 GHz ARM + 1GB RAM + microSD,SBC Module,1,RASPBERRY PI 3B+,Raspberry Pi Foundation,3500,3500,SQLite SHA-256 ledger + Web UI dashboard server
+5,System Core,System Master Parts List,PSU_DEMO,12V 5A Safe Benchtop PSU,12V DC 5A (60W) regulated / 12-0-12VAC,External PSU,1,ELX-0052 or 12V-5A SMPS,Generic Lab Grade,950,950,Safe SELV benchtop demo supply ONLY
+6,System Core,System Master Parts List,PSU_24V,24V DC Auxiliary Relay Supply,24V DC 1.5A regulated,External PSU,1,MDR-40-24 or equivalent,Mean Well,650,650,Powers K1A/K1B + K11-K14 RT424F24 coils
+7,External / Off-board,PCB1 Power & Switching BOM,SH1 (OFF-BRD),4-Term Kelvin Shunt (FIX C14),20 mΩ ±1% 5 W,Off-Brd Chassis,1,PBV-R020 / CSS4J-4026R-L200FE,Isabellenhutte / Bourns,240,240,Replaces WRONG WSLP2726L0200FEA (0.2 mΩ!)
+8,External / Off-board,PCB1 Power & Switching BOM,T_CT1 (OFF-BRD),5A Current Transformer,"1000:1, 4 kVrms",Off-Brd Wire,1,AC1005,Talema,280,280,Permanent 100 Ω burden R_BURD across TB5.1-2!
+9,External / Off-board,PCB1 Power & Switching BOM,R_TRIM (OFF-BRD),Binary R-Trim Load Bank,"1,2,4,8 Ω (25 W ea)",Chassis Alu,4,RX24-25W-1R/2R/4R/8R,Generic,85,340,Wired to TB9-TB12
+10,External / Off-board,PCB1 Power & Switching BOM,R_SAFE (OFF-BRD),Permanent Ballast Resistor,2x 6.8 Ω 100 W // = 3.4 Ω,Chassis Alu,2,RX24-100W-6R8J,Generic,240,480,Gate P01: Check Voc!
+11,External / Off-board,PCB1 Power & Switching BOM,NTC1-3 (OFF-BRD),Wired NTC Probes (x3),10 kΩ ±1% β=3988 K,Wired Probe -> J_NTC,3,B57861S0103F040,TDK / EPCOS,45,135,"Window: >=70C, short, OPEN = FAULT!"

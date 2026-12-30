@@ -1,0 +1,58 @@
+index,PCB 2 — CONTROLLER & ISOLATION BOARD,Unnamed: 1,Unnamed: 2,Unnamed: 3,Unnamed: 4,Unnamed: 5,Unnamed: 6,Unnamed: 7,Unnamed: 8,Unnamed: 9,Unnamed: 10,Unnamed: 11,Unnamed: 12
+0,Archive PCB2 folder · Physical board name: PCB-1 v8.0-CERTIFIED · 54 BOM lines. Values follow the supplied board BOM.,,,,,,,,,,,,
+1,,,,,,,,,,,,,
+2,Designator,Component Name,Exact Value,Package/Footprint,Quantity,Qty_Order,MPN,Manufacturer,Unit_INR_Est,Fit_INR_Est,Order_INR_Est,Key_Specs,Notes
+3,"U1, U2, U3",Instrumentation Amplifier,G=1 Diff->SE,SOIC-8 SMD,3,3,INA826AID,Texas Instruments,420,1260,1260,"Inst Amp G=1 diff->SE behind AMC1301 (+5V supply, REF_1V65)",ECO-8.0 FIX #1: TI SBOS562 exact pinout!
+4,"U18, U19, U20",Reinforced Isolated Amplifier,"±250 mV, G=8.2, 5 kVrms",SOIC-8-DWV SMD,3,3,AMC1301DWVR,Texas Instruments,360,1080,1080,"Reinforced Iso Amp, +/-250mV in, G=8.2, 5kVrms UL1577, 10.9mm span (9.1mm gap)",ECR-010 TRUE GALVANIC ISOLATION
+5,"R59, R60, R66, R67",Precision Thin-Film Resistor,5.10 kΩ ±0.1% 25 ppm,0603 SMD,4,6,ERA-3AEB5101V,Panasonic,12,48,72,5.10k +/-0.1% 25ppm 0.1W (AMC1301 symmetric input divider arms),ECR-010 (I_HI & V_DUT div)
+6,"R61, R68",Precision Thin-Film Resistor,1.24 kΩ ±0.1% 25 ppm,0603 SMD,2,4,ERA-3AEB1241V,Panasonic,12,24,48,"1.24k +/-0.1% 25ppm 0.1W (AMC1301 diff shunt; sym 100k bias -> G_tot=0.8419 V/V for I_HI/V_DUT, I_LO=7.4484 V/V)",ECO-8.0 (ngspice-46 verified!)
+7,U4,4-Ch Digital Isolator (4/0),"Fail-Safe LOW, 5 kVrms",SOIC-16W SMD,1,1,ISO7740FDWR,Texas Instruments,260,260,260,"4/0 Dig Isolator, Fail-Safe LOW, 5kVrms, >=8mm DW; Pin7=NC, Pin10=EN2",ECR-002 FIXED (Pin 7 NC!)
+8,U5,4-Ch Digital Isolator (3/1),"Fail-Safe LOW, 5 kVrms",SOIC-16W SMD,1,1,ISO7741FDWR,Texas Instruments,275,275,275,"3/1 Dig Isolator, Fail-Safe LOW, 5kVrms, >=8mm DW; Pin7=EN1, Pin10=EN2",ECR-005 (R48 on Pin 6 OUTD)
+9,"U6, U7, U8, U11",Dual RRIO Op-Amp,"10 MHz GBW, 1.8–5.5 V",SOIC-8 SMD,4,4,TLV9062IDR,Texas Instruments,138,552,552,"Dual RRIO Op-Amp, 1.8-5.5V, 10MHz GBW, ±10mA clamp",Baseline preserved
+10,U9,Dual D-Type Flip-Flop (Stop Latch),"74HC74, 3.3 V",SOIC-14 SMD,1,1,SN74HC74DR,Texas Instruments,35,35,35,"Dual D-FF Stop Latch (~100-130ns max tpd @3.3V 25C, tw<=100ns)",DISC-05 doc corrected
+11,U10,Voltage Supervisor & Watchdog,"3.3 V, 2.93 V Vit",SOT-23-5 SMD,1,1,TPS3820-33DBVR,Texas Instruments,145,145,145,"3.3V Sup (Vit=2.86-3.00V), WDT 112-300ms, POR td 15-37ms",DISC-04 doc corrected
+12,U12,3.3 V LDO Regulator (Side-2),"600 mA, SOT-23-5",SOT-23-5 SMD,1,1,AP2112K-3.3TRG1,Diodes Inc.,22,22,22,"3.3V 600mA LDO, thetaJA=184C/W (DAQ_3V3)",Protected by U17 5.7V clamp
+13,U14,3.3 V LDO Regulator (Side-1 Iso),"250 mA, 16 V max",SOT-223 SMD,1,1,MCP1703A-3302E/DB,Microchip,48,48,48,"3.3V 250mA LDO, 2.7-16V Vin max! 1=VI 2=GND(tab) 3=VO",ECR-009 UPGRADE (+10V headroom!)
+14,U13,Isolated DC-DC Converter,"5 V→5 V 1 W, 3 kVDC 1s",SIP-4 SMD,1,1,B0505S-1WR3,Mornsun,135,135,135,"Iso 5V->5V 1W, 3kVDC 1s basic, 1=GND 2=Vin 3=0V 4=+Vo",ECR-003 FIXED (pinout verified!)
+15,U15,Precision Voltage Reference,3.300 V ±0.2%,SOT-23-3 SMD,1,1,REF3033AIDBZR,Texas Instruments,145,145,145,"3.300V ±0.2%, 75ppm/C max, 25mA",ECR-001 verified
+16,U16,Ideal Diode Controller,"1.5–5.5 V, RCB",SC-70-6 SMD,1,1,LM66100DCKR,Texas Instruments,58,58,58,"Ideal Diode 1.5-5.5V, Ron<=110mR@85C (CE=VOUT RCB)",ECO-8.0 FIX #10: Pin 5 ST tied to DAQ_GND
+17,U17,USB-C eFuse + OVP Clamp,"5.7 V OVP, 0.47 A ILIM",WSON-8-1EP SMD,1,1,TPS259530DSGR,Texas Instruments,95,95,95,"eFuse 2.7-18V (20V abs max), 5.7V OVP clamp, 34mR, Latch TSD",ECR-007 CLOSES F-07!
+18,"D1-D4, D7-D9",Dual Series Schottky Diode,"BAT54S, 30 V / 200 mA",SOT-23 SMD,7,9,BAT54S,Nexperia,12,84,108,Dual Series Schottky (4x input + 3x after R5/R9/R13!),ECR-004 FIXED (<=0.74mA backfeed)
+19,D5,USB-C ESD Protection Array,"USBLC6-2SC6, SOT-23-6",SOT-23-6 (0.95mm) SMD,1,2,USBLC6-2SC6,STMicroelectronics,25,25,50,USB-C ESD Array (CC1/CC2 + VBUS),"ECO-8.0 FIX #2: SOT-23-6 + 1,6=CC1, 3,4=CC2!"
+20,D6,TVS Transient Suppressor,"5.0 V Standoff, SMA",SMA SMD,1,2,SMAJ5.0A,Littelfuse,10,10,20,"5.0V TVS, VBR=6.4-7.0V, VC=9.2V @43.5A (ahead of U17 20V abs!)",FIXED by U17 (9.2V << 20V!)
+21,D10,Zener Clamp Diode,"5.6 V, 250 mW",SOT-23 SMD,1,2,BZX84C5V6,Nexperia,8,8,16,5.6V Zener Clamp (backup on U13 out ahead of U14 16V),ECR-006 backup clamp
+22,F1,Resettable PPTC Fuse,"500 mA hold, 15 V",1812 SMD,1,2,MF-MSMF050-2,Bourns,18,18,36,"PPTC 500mA hold @23C, 15V, 100A Imax, R1max=1.0R",Verified
+23,"DS1, DS2, DS4",Green SMD Status LED,"5V, OK, A_OK",0603 SMD,3,5,LTST-C191KGKT,Lite-On,4,12,20,"Status LED (5V, VCCO_OK, ALT_OK; red DS3 STOP_LATCH moved to line 48)",ECO-8.0: DS4 labeled ALT_OK (active-HIGH OK)
+24,R57,Precision Thin-Film Resistor,3.90 kΩ ±0.1% 25 ppm,0603 SMD,1,2,ERA3AEB392V,Panasonic,12,12,24,3.90k ±0.1% 25ppm 0.1W (U17 ILM = 0.473A!),ECR-007 (2000/3900-0.04)
+25,"R48, R50-R56, R63-R64",Precision Thin-Film Resistor,1.00 kΩ ±0.1% 25 ppm,0603 SMD,10,13,ERA-3AEB1001V,Panasonic,10,100,130,1.00k +/-0.1% 25ppm 0.1W (R48 + 7x ISO774x S1 + R63-64 U19 I_LO in!),v7.0-ISO (R1-R4 moved to R63-R64 Side-1)
+26,R5-R16,Precision Thin-Film Resistor,6.34 kΩ ±0.1% 25 ppm,0603 SMD,12,15,ERA-3AEB6341V,Panasonic,12,144,180,"6.34k ±0.1% 25ppm 0.1W (4th-ord SK, 3ch x 4R)",Verified
+27,R17-R19,SMD Thick-Film Resistor,47 Ω ±1% 0.1 W,0603 SMD,3,5,ERJ-3EKF47R0V,Panasonic,3,9,15,47R ±1% 0.1W (ADC series damping),Verified
+28,R20-R21,Precision Thin-Film Resistor,10.0 kΩ ±0.1% 25 ppm,0603 SMD,2,4,ERA-3AEB1002V,Panasonic,12,24,48,10.0k ±0.1% 25ppm 0.1W (REF3033 -> 1.650V div),Verified
+29,R22-R23,SMD Thick-Film Resistor,5.10 kΩ ±1% 0.1 W,0603 SMD,2,4,ERJ-3EKF5101V,Panasonic,3,6,12,5.10k ±1% 0.1W (USB-C CC1/CC2 Rd),Verified
+30,"R24-R34, R58",SMD Thick-Film Resistor,10.0 kΩ ±1% 0.1 W,0603 SMD,12,16,ERJ-3EKF1002V,Panasonic,3,36,48,10.0k +/-1% 0.1W (EN/MR/unused FF2 + R58; R62/65/69 moved to line 53 100k sym),ECO-8.0 FIX #7: R62/65/69 moved to line 53!
+31,R36-R37,SMD Thick-Film Resistor,330 Ω ±1% 0.1 W,0603 SMD,2,4,ERJ-3EKF3300V,Panasonic,3,6,12,330R ±1% 0.1W (LED current limit),ECO-8.0 FIX #5: R37 drives Q1 collector (DS2)
+32,R46,SMD Preload Resistor,180 Ω ±5% 0.5 W,1206 SMD,1,2,ERJ-8GEYJ181V,Panasonic,6,6,12,180R ±5% 0.5W (B0505S 27.8mA min-load preload),ECR-006
+33,R47,SMD Bleed Resistor,330 Ω ±5% 0.125 W,0805 SMD,1,2,ERJ-6GEYJ331V,Panasonic,4,4,8,330R ±5% 0.125W (DAQ_5V back-power bleed),Verified
+34,"C1-C3, C46",MLCC Capacitor (C0G),10 nF 50 V ±5%,0805 SMD,4,6,GRM2195C1H103JA01D,Murata,18,72,108,10nF C0G 50V ±5% (3x SK St1A + C46 U17 dVdt soft-start!),ECR-007 reuses active Murata
+35,C4-C6,MLCC Capacitor (C0G),820 pF 50 V ±5%,0805 SMD,3,5,GRM2165C1H821JA01D,Murata,10,30,50,820pF C0G 50V ±5% (sum=10.82nF),Replaces Walsin NFD
+36,C7-C9,MLCC Capacitor (C0G),8.2 nF 50 V ±5%,0805 SMD,3,5,GRM2195C1H822JA01D,Murata,15,45,75,8.2nF C0G 50V ±5% (Stage1 C2a part 1),Replaces Walsin NFD
+37,C10-C12,MLCC Capacitor (C0G),1.0 nF 50 V ±5%,0805 SMD,3,5,GRM2165C1H102JA01D,Murata,8,24,40,1.0nF C0G 50V ±5% (sum=9.20nF),Replaces Walsin NFD
+38,C13-C15,MLCC Capacitor (C0G),22 nF 50 V ±5%,0805 SMD,3,5,GRM21B5C1H223JA01L,Murata,32,96,160,"22nF C0G 50V ±5% (Stage2 C1b, 1.25mm B!)",Replaces Walsin NFD
+39,C16-C21,MLCC Capacitor (C0G),3.9 nF 50 V ±5%,0805 SMD,6,8,GRM2195C1H392JA01D,Murata,12,72,96,3.9nF C0G 50V ±5% (3x C1b trim + 3x C2b),Replaces Walsin NFD
+40,"C22-C37, C47-C52",MLCC Bypass Capacitor (X7R),100 nF 50 V ±10%,0603 SMD,22,26,GRM188R71H104KA93D,Murata,6,132,156,100nF X7R 50V +/-10% (IC bypass incl. 6x AMC1301 VDD1/VDD2!),v7.0-ISO (+6x AMC1301 bypass)
+41,"C38-C42, C53",MLCC Capacitor (X7R),1.0 µF 16 V ±10%,0603 SMD,6,8,GRM188R71C105KA12D,Murata,15,90,120,1.0uF X7R 16V ±10% (LDO/REF),ECO-8.0 FIX #8: +C53 U17 IN bypass cap
+42,C43-C45,MLCC Bulk Capacitor (X7R),10 µF 25 V ±10%,0805 SMD,3,5,GRM21BR71E106KA73L,Murata,25,75,125,10uF X7R 25V ±10% (VBUS/5V/B0505S),Verified
+43,J1,16-Pin Keyed Header (EMU),JST XH 2.50 mm THT,THT 2.5mm,1,2,B16B-XH-A,JST,65,65,130,16-Pin Keyed Header (Pin 16 blocked/NC),Verified eXH.pdf
+44,HARNESS-H1,16-Pin Crimp Housing (Off-Board),JST XHP-16 Female,Crimp Hsg,2,2,XHP-16,JST,30,60,60,16-Pin Female Housing (both ends),Verified eXH.pdf
+45,HARNESS-PINS,Crimp Contacts 22-28 AWG (Off-Board),JST SXH-001T-P0.6,Crimp Pin,32,45,SXH-001T-P0.6,JST,4,128,180,Female Contacts 22-28 AWG,Crimper req
+46,J2,20-Pin Shrouded Header + IDC,2×10 2.54 mm THT,THT 2.54,1,2,2x10 Shrouded + IDC,Amphenol/Generic,115,115,230,20-Pin Nucleo-F446RE Header + 200mm IDC,ECO-8.0 FIX #9: J2.18 via JP1 (default OPEN!)
+47,J3,USB-C 16-Pin Receptacle,"5 V Power Only, SMD",SMD,1,2,TYPE-C-31-M-12,Korean Hroparts,35,35,70,USB-C 16-Pin Power Receptacle (5V only),ECO-8.0 FIX #3: rot=0° south edge + SH->DAQ_GND!
+48,SW1-SW2,Tactile Push Switch (4-Lead),"STOP / RESET, SMD",SW_SPST_PTS645 (4-lead) SMD,2,3,PTS645SM43SMTR92,C&K,15,30,45,Local STOP & RESET Tactile Switches,ECO-8.0 FIX #4: Official 4-lead gull-wing FP!
+49,TP1-TP14,SMD Test Point Pad,Ø1.5 mm Bare Cu / 5015,SMD 1.5mm,14,16,5015,Keystone,8,112,128,Test Points (bare Cu pads free),Optional
+50,DS3,Red SMD Fault LED,STOP_LATCH_Q,0603 SMD,1,2,LTST-C191KRKT,Lite-On,4,4,8,Red SMD LED (STOP_LATCH_Q),ECO-8.0: Red fault LED
+51,R38-R39,SMD Thick-Film Resistor,2.20 kΩ ±1% 0.1 W,0603 SMD,2,4,ERJ-3EKF2201V,Panasonic,3,6,12,2.20k ±1% 0.1W (DS3/DS4 0.55mA safe),ECO-8.0 FIX #5: Safe U9.5/U5.14 drive
+52,Q1,NPN BJT Buffer Transistor,"45 V / 500 mA, SOT-23",SOT-23 SMD,1,2,"BC817-40,215",Nexperia,5,5,10,NPN 45V/500mA DS2 buffer,ECO-8.0 FIX #5: Buffers U10.1 (80.3uA!)
+53,R71,SMD Thick-Film Resistor,33.0 kΩ ±1% 0.1 W,0603 SMD,1,2,ERJ-3EKF3302V,Panasonic,3,3,6,33.0k ±1% 0.1W (Q1 base),ECO-8.0 FIX #5: 80.3uA < 120uA spec
+54,R70,SMD Thick-Film Resistor (R_iso),22 Ω ±1% 0.1 W,0603 SMD,1,2,ERJ-3EKF22R0V,Panasonic,3,3,6,22Ω ±1% 0.1W (U11A R_iso),ECO-8.0 FIX #6: 0.0% overshoot on REF_1V65
+55,"R62, R65, R69, R72, R73, R74",Precision Thin-Film Resistor,100 kΩ ±0.1% 25 ppm,0603 SMD,6,8,ERA-3AEB1003V,Panasonic,12,72,96,100k ±0.1% 25ppm (sym AMC1301 CM bias),ECO-8.0 FIX #7: 0.0000mV CM error!
+56,JP1,2-Pin Jumper Header (3V3 SEL),1×02 2.54 mm THT (OPEN),THT 2.54mm,1,2,PinHeader 1x02,Generic,8,8,16,2-Pin 3V3 Select Jumper (default OPEN),ECO-8.0 FIX #9: Prevents Nucleo LDO fight
