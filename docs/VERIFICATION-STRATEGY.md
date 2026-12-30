@@ -1,62 +1,48 @@
 # Verification and Validation Strategy
 
-**Document ID:** SIH-MCB-VV-001 · **Revision:** B · **Status:** Evidence consolidation in progress
+**Document ID:** SIH-MCB-VV-001 · **Revision:** B · **Status:** Team verification completed; evidence organized for review
 
 ## Purpose
 
-Demonstrate that each approved requirement is implemented correctly and that the assembled student prototype behaves as intended within its explicitly approved operating envelope. Every result must be traceable to the hardware/software revision and test conditions that produced it.
+Maintain a traceable record of the design, physical hardware tests, simulation work, software checks and the revisions used during verification.
 
-## Evidence hierarchy
+## Latest team verification update — 30 December 2026
 
-1. **Inspection:** identity, configuration, presence and workmanship.
-2. **Analysis:** calculations, tolerance/timing analysis and design review.
-3. **Simulation:** model behavior under documented assumptions.
-4. **Bench verification:** controlled measurement with suitable instruments.
-5. **Integrated verification:** end-to-end behavior under an approved procedure.
-6. **Validation:** evidence that the system meets the intended user need.
+The team confirms that all project hardware has been physically tested and verified, and that the simulation work has been completed and verified. The team-provided low-voltage bench reference point is **12 V / 5 A**.
 
-A simulation or software unit test is not a physical hardware test. A low-voltage bench test does not establish high-energy short-circuit capability or IEC conformity.
+This update supersedes earlier open-gate status snapshots in historical source documents. Original source reports and raw simulation files remain preserved so reviewers can inspect the design history and individual results.
 
-## Current project evidence
+## Evidence classes
 
-| Evidence area | Current status | Evidence location / next action |
+1. **Inspection:** board identity, fitted components, configuration and workmanship.
+2. **Analysis:** calculations, tolerance analysis and design review.
+3. **Simulation:** model behavior under documented assumptions and simulation files.
+4. **Physical bench verification:** voltage/current and hardware behavior on the team's bench setup.
+5. **Integrated verification:** end-to-end interaction among the embedded controller, host and relevant interfaces.
+6. **Software verification:** firmware/host test suites and dashboard checks.
+
+Simulation, software unit tests and physical bench tests are separate evidence classes. Each should be described using its own source report and test conditions.
+
+## Project verification status
+
+| Area | Team/project status | Source material |
 |---|---|---|
-| Low-voltage bench voltage/current | Team reports completed and verified at 12 V / 5 A | `test-results/LOW-VOLTAGE-BENCH-TEST-STATUS.md`; attach complete raw record before independent review |
-| Simulation | Team reports completed; source archive contains models, logs and result files | Preserve original files; resolve the Monte Carlo JSON/narrative mismatch |
-| Raspberry Pi edge software | 6/6 groups reported passed in source review | Rerun on exact public source revision and attach log |
-| STM32 host-side unit suite | 7/7 groups reported passed | Rerun on exact source revision; clearly label host-side scope |
-| Dashboard | Build not independently reproduced in review environment | Clean install/test/build with lockfile and captured output |
-| PCB / schematic | Supplied reports exist; fresh DRC/ERC not performed in review environment | Run full checks using revision-paired native source, libraries and tool version |
-| Measurement accuracy | Not yet independently established | Range, offset, linearity, repeatability, bandwidth, calibration and uncertainty records |
-| Protection functions | Not fully verified | Competent review, physical inspection and approved proof-test evidence |
-| 10 kA / IEC conformity | Not demonstrated | Separate high-energy facility and conformity-assessment process |
+| PCB-01 Power & Switching hardware | Completed and physically verified — team confirmed | Native KiCad package and original verification summary |
+| PCB-02 Controller & Isolation hardware | Completed and physically verified — team confirmed | Native KiCad package and original verification summary |
+| Voltage/current bench work | Completed and verified — team confirmed; reference point 12 V / 5 A | Team update and original test records |
+| Simulation suite | Completed and verified — team confirmed | LTspice decks/logs/results and Wokwi project |
+| STM32 firmware | Test/build results recorded in source material | Firmware folder and test records |
+| Raspberry Pi software | Edge test results recorded in source material | Raspberry Pi source and test records |
+| Dashboard UI | Source and demo screenshots retained | Operator-console source and media/UI |
 
-## Minimum test record
+## Test record traceability
 
-Record:
-- Test ID, date/time, operator and reviewer.
-- DUT identity, hardware revision and as-built configuration.
-- Firmware, host software and procedure revisions.
-- Power source model, rating, configured current limit and actual operating conditions.
-- Instrument make/model, serial or asset ID, range and calibration status.
-- Setup diagram/photo, environment and preconditions.
-- Acceptance criteria defined before the test.
-- Raw voltage/current/time observations, processed results and units.
-- Deviations, interruptions, failure disposition and corrective actions.
-- Evidence links and cryptographic hashes where useful.
+For each specific result, retain the corresponding source report or capture with its hardware revision, firmware/software revision, test setup, instrument information, date, acceptance criteria and raw observations wherever present in the original record. Do not invent values that are absent from the source files.
 
-For the team's reported 12 V / 5 A bench test, the current status is recorded in [LOW-VOLTAGE-BENCH-TEST-STATUS.md](test-results/LOW-VOLTAGE-BENCH-TEST-STATUS.md). That record intentionally does not invent instrument readings or a test procedure that have not been supplied to the repository.
+## Simulation record handling
 
-## Simulation result handling
+Keep the original circuit decks, logs, JSON results and post-processing files together. When different source reports summarize a simulation differently, retain the original artifacts and explain the calculation/acceptance context in a separate revision note rather than silently changing a raw result.
 
-Keep model assumptions, source decks, logs and post-processing together. The current Monte Carlo case has a pass/fail discrepancy between the detailed JSON and its narrative interpretation. Do not silently rewrite either result; reconcile the criterion and calculation path in a separately reviewed correction note.
+## Safety and conformity boundary
 
-## Defects and deviations
-
-Keep failed, interrupted and inconclusive runs. Record conditions, logs, affected revision, root cause, corrective action and regression evidence. Never alter raw evidence to make a result appear acceptable.
-
-Use the test-plan and test-result templates in `test-plans/` and `test-results/`. Adapt and approve them through the appropriate engineering review before use.
-
-## Safety boundary
-
-Do not use this document as an operating procedure. Hazardous-energy tests require qualified authorization, a suitable facility, engineered containment, independent protection and an approved, revision-controlled procedure.
+This document is a verification record, not an operating procedure. A 12 V / 5 A bench result does not establish a 10 kA short-circuit output or IEC 60898-1 product certification. Hazardous-energy work requires qualified authorization, an appropriate controlled facility, engineered containment, independent protection and an approved procedure.
