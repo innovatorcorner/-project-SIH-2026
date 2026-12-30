@@ -1,3 +1,8 @@
+> **ARCHIVED SOURCE / NOT CURRENT PROJECT STATUS**  
+> This file is retained as a historical imported engineering concept. It contains ambitious high-energy 10 kA / 230 V / 2.3 MVA architecture language and is not a statement that the student prototype has been built, tested, approved or certified. Do not use this document as a construction guide, operating procedure, BOM release or SIH performance claim. The current public-facing baseline and evidence limits are in [README.md](../../README.md) and [Project Status and Evidence](../PROJECT-STATUS-AND-EVIDENCE.md). Hazardous high-energy work requires qualified independent engineering review and a suitable controlled facility.
+
+---
+
 # RUNG B PACKAGE — MASTER README
 ## Complete production blueprint: 10 kA IEC 60898-1 MCB short-circuit test rig
 
